@@ -1,6 +1,6 @@
 import { MapPinIcon } from 'lucide-react';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 import type React from 'react';
 
 import { SpeechBubble } from '@/components/atoms/SpeechBubble';

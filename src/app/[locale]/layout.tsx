@@ -2,10 +2,10 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { Metadata } from 'next';
-import { Alata } from 'next/font/google';
-import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
+import { Alata } from 'next/font/google';
+import { notFound } from 'next/navigation';
 
 import { routing } from '@/i18n/routing';
 

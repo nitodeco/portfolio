@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import type React from 'react';
 
-import { Icon } from '@/components/molecules/Icon/Icon';
+import { Icon } from '@/components/molecules/Icon';
 import { BentoCard } from '@/components/organisms/BentoCard';
 
 export const Skills: React.FC = () => {

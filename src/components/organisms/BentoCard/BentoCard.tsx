@@ -1,7 +1,6 @@
 import type React from 'react';
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-
 import { cn } from '@/lib/utils';
 
 type Props = {
