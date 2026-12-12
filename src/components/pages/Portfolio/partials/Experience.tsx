@@ -25,37 +25,25 @@ type ExperienceGroup = {
   startYear: number;
 };
 
-type Messages = {
-  portfolio?: {
-    experience?: {
-      items?: ExperienceItem[];
-    };
-  };
-};
-
 export const Experience: FC = () => {
   const t = useTranslations('portfolio.experience');
-  const messages = useMessages() as unknown as Messages;
-  const items = messages?.portfolio?.experience?.items ?? [];
+  const maybeItems = useMessages().portfolio?.experience?.items;
 
   const groups = useMemo(() => {
-    const grouped: { [key: string]: ExperienceItem[] } = {};
-    const result: ExperienceGroup[] = [];
+    const groupsByCompany = new Map<string, ExperienceGroup>();
 
-    items.forEach((item) => {
-      if (!grouped[item.company]) {
-        grouped[item.company] = [];
-        result.push({
-          company: item.company,
-          items: grouped[item.company],
-          startYear: item.startYear,
-        });
+    for (const item of maybeItems ?? []) {
+      const maybeGroup = groupsByCompany.get(item.company);
+
+      if (maybeGroup) {
+        maybeGroup.items.push(item);
+      } else {
+        groupsByCompany.set(item.company, { company: item.company, items: [item], startYear: item.startYear });
       }
-      grouped[item.company].push(item);
-    });
+    }
 
-    return result;
-  }, [items]);
+    return Array.from(groupsByCompany.values());
+  }, [maybeItems]);
 
   return (
     <section className='w-full'>
