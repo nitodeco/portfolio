@@ -9,23 +9,25 @@ export const Header = () => {
   const t = useTranslations('header');
 
   return (
-    <header className='flex items-center justify-between'>
-      <div className='flex items-center gap-1.5 font-bold tracking-tight text-[15px] sm:gap-2.5 sm:text-[19px]'>
-        <FiCode
-          aria-hidden
-          className='hidden min-[380px]:block size-7 sm:size-8 rounded-lg border border-[#21192c] bg-primary p-1 text-white shadow-xs'
-        />
-        Nico Möhn
-      </div>
-      <div className='flex items-center sm:gap-1'>
-        <a className='header-action' href={t('github')} target='_blank' rel='noreferrer' aria-label='GitHub'>
-          <FiGithub />
-        </a>
-        <a className='header-action' href={t('linkedin')} target='_blank' rel='noreferrer' aria-label='LinkedIn'>
-          <FiLinkedin />
-        </a>
-        <ThemeToggle />
-        <LocaleSelect />
+    <header className='sticky top-0 z-20 border-b border-line bg-background py-4 sm:py-5'>
+      <div className='portfolio-container flex items-center justify-between'>
+        <div className='flex items-center gap-1.5 font-bold tracking-tight text-[15px] sm:gap-2.5 sm:text-[19px]'>
+          <FiCode
+            aria-hidden
+            className='hidden min-[380px]:block size-7 sm:size-8 rounded-lg border border-[#21192c] bg-primary p-1 text-white shadow-xs'
+          />
+          Nico Möhn
+        </div>
+        <div className='flex items-center sm:gap-1'>
+          <a className='header-action' href={t('github')} target='_blank' rel='noreferrer' aria-label='GitHub'>
+            <FiGithub />
+          </a>
+          <a className='header-action' href={t('linkedin')} target='_blank' rel='noreferrer' aria-label='LinkedIn'>
+            <FiLinkedin />
+          </a>
+          <ThemeToggle />
+          <LocaleSelect />
+        </div>
       </div>
     </header>
   );
