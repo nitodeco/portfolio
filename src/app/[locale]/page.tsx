@@ -1,11 +1,14 @@
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { Header } from '@/components/organisms/Header';
 import { Portfolio } from '@/components/pages/Portfolio';
+import { getRouteLocale } from '@/i18n/routeLocale';
 import { getProfileUrl, siteOrigin } from '@/lib/site';
 
-export default async function Home() {
-  const locale = await getLocale();
+export default async function Home({ params }: PageProps<'/[locale]'>) {
+  const locale = await getRouteLocale(params);
+  setRequestLocale(locale);
+
   const t = await getTranslations();
   const profile = {
     '@context': 'https://schema.org',
