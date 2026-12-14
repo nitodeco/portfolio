@@ -25,7 +25,7 @@ export const Hero = () => {
           {t('location')}
         </div>
       </div>
-      <div className='group relative w-[28vw] shrink-0 rotate-5 motion-safe:transition-transform hover:rotate-0 sm:w-[min(26vw,235px)]'>
+      <div className='group relative w-[28vw] shrink-0 rotate-5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:rotate-0 sm:w-[min(26vw,235px)]'>
         <Image
           src='/nico.webp'
           width={698}
@@ -37,7 +37,7 @@ export const Hero = () => {
         />
         <span
           aria-hidden
-          className='pointer-events-none absolute -top-5 -right-2 rounded-lg border-2 border-[#21192c] bg-primary text-white px-3 py-1 text-sm opacity-0 group-hover:opacity-100'
+          className='pointer-events-none absolute -top-5 -right-2 rounded-lg border-2 border-[#21192c] bg-primary text-white px-3 py-1 text-sm origin-bottom-left opacity-0 group-hover:opacity-100 motion-safe:translate-y-1 motion-safe:scale-95 motion-safe:transition motion-safe:group-hover:translate-y-0 motion-safe:group-hover:scale-100'
         >
           {t('hoverText')}
         </span>

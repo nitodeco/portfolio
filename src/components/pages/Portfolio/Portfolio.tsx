@@ -61,10 +61,10 @@ export const Portfolio: React.FC = () => {
             {t('skills.title')}
           </TabsTrigger>
         </TabsList>
-        <TabsContent value='experience'>
+        <TabsContent className='reveal-detail' value='experience'>
           <Experience />
         </TabsContent>
-        <TabsContent value='skills'>
+        <TabsContent className='reveal-detail' value='skills'>
           <Skills />
         </TabsContent>
       </Tabs>
