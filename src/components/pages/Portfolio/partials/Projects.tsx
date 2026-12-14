@@ -2,7 +2,17 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
 
+import glancebarIcon from '@/assets/projects/glancebar-icon.png';
+import glancebar from '@/assets/projects/glancebar.webp';
+import npmx from '@/assets/projects/npmx.png';
+import ralph from '@/assets/projects/ralph.png';
+import slime from '@/assets/projects/slime.png';
+import sorty from '@/assets/projects/sorty.png';
+import stargaze from '@/assets/projects/stargaze.jpg';
+import usefuldevTools from '@/assets/projects/usefuldev-tools.png';
 import { cn } from '@/lib/utils';
+
+const EAGER_PROJECT_COUNT = 2;
 
 const projects = [
   {
@@ -11,7 +21,7 @@ const projects = [
     repository: 'maksimir-software-lab/stargaze',
     url: 'https://stargaze.maksimir.dev/',
     linkLabel: 'website',
-    screenshot: '/projects/stargaze.jpg',
+    screenshot: stargaze,
     technologies: ['Rust', 'macOS'],
   },
   {
@@ -20,7 +30,7 @@ const projects = [
     repository: 'nitodeco/slime-mold-simulation',
     url: 'https://slime.nicomoehn.codes/',
     linkLabel: 'demo',
-    screenshot: '/projects/slime.png',
+    screenshot: slime,
     technologies: ['WebGPU', 'Solid.js', 'TypeScript'],
   },
   {
@@ -29,7 +39,7 @@ const projects = [
     repository: 'nitodeco/ralph',
     url: 'https://ralph-cli.dev/',
     linkLabel: 'website',
-    screenshot: '/projects/ralph.png',
+    screenshot: ralph,
     technologies: ['TypeScript', 'CLI'],
   },
   {
@@ -46,7 +56,7 @@ const projects = [
     repository: 'nitodeco/glancebar',
     url: 'https://nitodeco.github.io/glancebar/',
     linkLabel: 'website',
-    screenshot: '/projects/glancebar.webp',
+    screenshot: glancebar,
     technologies: ['Swift', 'macOS'],
   },
   {
@@ -55,7 +65,7 @@ const projects = [
     repository: 'maksimir-software-lab/sorty',
     url: 'https://modrinth.com/mod/sorty',
     linkLabel: 'modrinth',
-    icon: '/projects/sorty.png',
+    icon: sorty,
     technologies: ['Java', 'Fabric', 'Minecraft'],
   },
   {
@@ -64,7 +74,7 @@ const projects = [
     repository: 'nitodeco/usefuldev.tools',
     url: 'https://www.usefuldev.tools/',
     linkLabel: 'demo',
-    screenshot: '/projects/usefuldev-tools.png',
+    screenshot: usefuldevTools,
     technologies: ['Next.js', 'TypeScript'],
   },
   {
@@ -73,14 +83,14 @@ const projects = [
     repository: 'npmx-dev/vscode-npmx',
     url: 'https://marketplace.visualstudio.com/items?itemName=npmx-dev.vscode-npmx',
     linkLabel: 'marketplace',
-    icon: '/projects/npmx.png',
+    icon: npmx,
     technologies: ['TypeScript', 'VS Code'],
   },
 ] as const;
 
 type Project = (typeof projects)[number];
 
-const ProjectPreview = ({ project }: { project: Project }) => {
+const ProjectPreview = ({ project, isEager }: { project: Project; isEager: boolean }) => {
   if (project.key === 'tscStaged') {
     return (
       <div aria-hidden className='flex h-full flex-col justify-center gap-3 bg-[#141322] text-white font-mono p-[8%]'>
@@ -97,7 +107,7 @@ const ProjectPreview = ({ project }: { project: Project }) => {
   if ('icon' in project) {
     return (
       <div className={cn('grid h-full place-items-center', project.key === 'sorty' ? 'bg-[#c3c3c3]' : 'bg-[#191919]')}>
-        <Image src={project.icon} width={192} height={192} alt='' className='h-auto w-[42%]' />
+        <Image src={project.icon} placeholder='blur' width={192} height={192} alt='' className='h-auto w-[42%]' />
       </div>
     );
   }
@@ -106,7 +116,8 @@ const ProjectPreview = ({ project }: { project: Project }) => {
     <>
       {project.key === 'glancebar' && (
         <Image
-          src='/projects/glancebar-icon.png'
+          src={glancebarIcon}
+          placeholder='blur'
           width={100}
           height={100}
           alt=''
@@ -115,6 +126,9 @@ const ProjectPreview = ({ project }: { project: Project }) => {
       )}
       <Image
         src={project.screenshot}
+        placeholder='blur'
+        loading={isEager ? 'eager' : 'lazy'}
+        fetchPriority={isEager ? 'high' : 'auto'}
         alt=''
         fill
         sizes='(min-width: 768px) 384px, 85vw'
@@ -133,13 +147,13 @@ export const Projects = () => {
 
   return (
     <div className='grid gap-6 md:grid-cols-2'>
-      {projects.map((project) => {
+      {projects.map((project, index) => {
         const { key, name, repository, url, linkLabel, technologies } = project;
 
         return (
           <article key={key} className='portfolio-card flex flex-col gap-4'>
             <div className='relative aspect-[16/10] overflow-hidden rounded-lg border bg-muted'>
-              <ProjectPreview project={project} />
+              <ProjectPreview project={project} isEager={index < EAGER_PROJECT_COUNT} />
             </div>
             <div>
               <h2 className='text-[23px] font-bold tracking-tight'>{name}</h2>
