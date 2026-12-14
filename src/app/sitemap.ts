@@ -1,25 +1,11 @@
 import type { MetadataRoute } from 'next';
 
 import { locales } from '@/constants/locales';
+import { getProfileUrl, languageAlternates } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nicomoehn.codes';
-
-  const staticPages = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 1,
-    },
-  ];
-
-  const localeSitemapEntries = locales.map((locale) => ({
-    url: `${baseUrl}/${locale}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 1,
+  return locales.map((locale) => ({
+    url: getProfileUrl(locale),
+    alternates: { languages: languageAlternates },
   }));
-
-  return [...staticPages, ...localeSitemapEntries];
 }

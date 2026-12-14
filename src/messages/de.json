@@ -1,5 +1,8 @@
 {
-  "title": "Nico Möhn | Portfolio",
+  "seo": {
+    "title": "Nico Möhn | Softwareentwickler",
+    "description": "Nico Möhn ist Softwareentwickler in Šibenik, Kroatien. Sein Portfolio zeigt seine Erfahrung mit Web-SDKs, Full-Stack-Anwendungen und KI-Tools."
+  },
   "portfolio": {
     "hero": {
       "title": "Hi, ich bin <name>Nico</name>",
