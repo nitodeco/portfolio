@@ -2,9 +2,9 @@
   "title": "Nico Möhn | Portfolio",
   "portfolio": {
     "hero": {
-      "title": "Hi, ich bin Nico 👋",
-      "subheading": "Ich entwickle Full-Stack-Apps.",
-      "location": "Zagreb",
+      "title": "Hi, ich bin <name>Nico</name>",
+      "subheading": "Ich bin Generalist in der Softwareentwicklung.",
+      "location": "Šibenik, Kroatien",
       "hoverText": "hi :)"
     },
     "experience": {
@@ -13,7 +13,8 @@
         {
           "id": "sdk-eng",
           "title": "Software-Entwickler",
-          "company": "Microblink - Zagreb, Kroatien",
+          "company": "Microblink",
+          "location": "Zagreb, Kroatien",
           "period": "Nov 2025 — Heute",
           "description": ["Entwicklung der Web SDK für Microblinks neue Biometrie-Produkte."],
           "skills": [
@@ -35,7 +36,8 @@
         {
           "id": "freelancer",
           "title": "Freiberufler",
-          "company": "dreifach.ai - Köln, Deutschland (Remote)",
+          "company": "dreifach.ai",
+          "location": "Köln, Deutschland (Remote)",
           "period": "Nov 2025 — Heute",
           "description": ["Entwicklung von Kundenprojekten und strategische Beratung."],
           "skills": [
@@ -65,7 +67,8 @@
         {
           "id": "prod-lead",
           "title": "Product Lead",
-          "company": "dreifach.ai - Köln, Deutschland (Remote)",
+          "company": "dreifach.ai",
+          "location": "Köln, Deutschland (Remote)",
           "period": "Jul 2025 — Nov 2025",
           "description": [
             "Leitung der Entwicklung von dreifach.claims, der KI-basierten Schadenplattform für Versicherungsmakler.",
@@ -103,7 +106,8 @@
         {
           "id": "fs-ai-eng",
           "title": "Full Stack AI Engineer",
-          "company": "dreifach.ai - Köln, Deutschland (Remote)",
+          "company": "dreifach.ai",
+          "location": "Köln, Deutschland (Remote)",
           "period": "Nov 2024 — Jul 2025",
           "description": [
             "6 KI-Projekte und 9 PoCs für die Versicherungsbranche ausgeliefert.",
@@ -149,7 +153,8 @@
         {
           "id": "it-assistant",
           "title": "IT-Assistenz Anwendungs- & Infrastrukturmanagement",
-          "company": "Messe Frankfurt - Frankfurt am Main, Deutschland",
+          "company": "Messe Frankfurt",
+          "location": "Frankfurt am Main, Deutschland",
           "period": "Jun 2024 — Aug 2024",
           "description": [
             "Application Management für ESB und Customer IAM.",
@@ -182,7 +187,8 @@
         {
           "id": "it-specialist",
           "title": "Fachinformatiker Systemintegration",
-          "company": "Messe Frankfurt - Frankfurt am Main, Deutschland",
+          "company": "Messe Frankfurt",
+          "location": "Frankfurt am Main, Deutschland",
           "period": "Aug 2021 — Jun 2024",
           "description": [
             "LLM-gestützte Web-App zur Erstellung von Ausstellerbeschreibungen zur Verbesserung von Messeverzeichnissen entwickelt.",
@@ -238,7 +244,8 @@
         "storybook": "Storybook",
         "shadcn": "shadcn/ui",
         "zustand": "Zustand (Zustandsmanagement)",
-        "vite": "Vite"
+        "vite": "Vite",
+        "tanstack": "TanStack Query/Table"
       },
       "devOps": {
         "title": "DevOps",
@@ -247,8 +254,7 @@
         "azure": "Azure (Container Apps, Storage, Functions, PostgreSQL)",
         "git": "Git",
         "ghActions": "GitHub Actions",
-        "posthog": "PostHog",
-        "tanstack": "TanStack Query/Table"
+        "posthog": "PostHog"
       },
       "backend": {
         "title": "Backend",
@@ -280,13 +286,14 @@
     "ariaLabel": "Sprache auswählen",
     "placeholder": "Sprache auswählen...",
     "locales": {
-      "en": "🇬🇧 English",
-      "hr": "🇭🇷 Hrvatski",
-      "de": "🇩🇪 Deutsch"
+      "en": "English",
+      "hr": "Hrvatski",
+      "de": "Deutsch"
     },
     "notFound": "Nicht gefunden ☹️"
   },
-  "footer": {
+  "header": {
+    "darkMode": "Dunkelmodus",
     "linkedin": "https://www.linkedin.com/in/nicomoehn",
     "github": "https://github.com/nitodeco"
   }

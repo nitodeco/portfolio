@@ -1,87 +1,55 @@
-import { useMessages, useTranslations } from 'next-intl';
-import { type FC, useMemo } from 'react';
+import { useMessages } from 'next-intl';
 
-import { SkillBadge } from '@/components/molecules/SkillBadge';
-import { cn } from '@/lib/utils';
+import { SkillList } from './SkillList';
 
-type Skill = {
-  name: string;
-  description: string;
-};
+export const Experience = () => {
+  const {
+    portfolio: {
+      experience: { items },
+    },
+  } = useMessages();
 
-type ExperienceItem = {
-  id: string;
-  title: string;
-  company: string;
-  period: string;
-  description: string[];
-  skills: Skill[];
-  startYear: number;
-};
+  return Object.entries(Object.groupBy(items, (item) => item.company)).map(([company, roles]) => {
+    const [firstRole] = roles ?? [];
 
-type ExperienceGroup = {
-  company: string;
-  items: ExperienceItem[];
-  startYear: number;
-};
-
-export const Experience: FC = () => {
-  const t = useTranslations('portfolio.experience');
-  const maybeItems = useMessages().portfolio?.experience?.items;
-
-  const groups = useMemo(() => {
-    const groupsByCompany = new Map<string, ExperienceGroup>();
-
-    for (const item of maybeItems ?? []) {
-      const maybeGroup = groupsByCompany.get(item.company);
-
-      if (maybeGroup) {
-        maybeGroup.items.push(item);
-      } else {
-        groupsByCompany.set(item.company, { company: item.company, items: [item], startYear: item.startYear });
-      }
+    if (!firstRole) {
+      return null;
     }
 
-    return Array.from(groupsByCompany.values());
-  }, [maybeItems]);
-
-  return (
-    <section className='w-full'>
-      <h2 className='text-center text-3xl font-semibold mb-8'>{t('title')}</h2>
-      <div className='relative pl-4 w-full'>
-        {groups.map((group) => (
-          <article key={group.company} className='relative mb-10 last:mb-0'>
-            <div className='pointer-events-none absolute left-3 -top-6 -bottom-6 w-px bg-primary' />
-            <div className='absolute left-3 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_0_6px_hsl(var(--color-primary)/0.18)] ring-4 ring-primary/20 transition-transform duration-200 will-change-transform' />
-            <span className='absolute left-3 -translate-x-full top-1 pr-2 text-xs text-muted-foreground tabular-nums'>
-              {group.startYear}
-            </span>
-            <div className='group ml-8 rounded-xl border bg-card/60 p-4 shadow-sm backdrop-blur supports-backdrop-filter:bg-card/50 transition-all duration-200 hover:shadow-md hover:-translate-y-0.5'>
-              <h3 className='text-xl font-bold mb-4'>{group.company}</h3>
-              <div className='flex flex-col'>
-                {group.items.map((item, index) => (
-                  <div key={item.id} className={cn(index > 0 && 'mt-6 pt-6 border-t border-border/40')}>
-                    <div className='flex flex-col gap-1 mb-2'>
-                      <h4 className='text-lg font-semibold leading-tight'>{item.title}</h4>
-                      <span className='text-xs text-muted-foreground'>{item.period}</span>
-                    </div>
-                    <ul className='mt-3 list-disc list-inside space-y-1 text-sm leading-relaxed'>
-                      {item.description.map((line: string) => (
-                        <li key={line}>{line}</li>
-                      ))}
-                    </ul>
-                    <div className='mt-4 flex flex-wrap gap-2'>
-                      {item.skills.map((skill: Skill) => (
-                        <SkillBadge key={skill.name} skill={skill.name} description={skill.description} />
-                      ))}
-                    </div>
-                  </div>
+    return (
+      <article
+        key={company}
+        className='relative pl-[18px] pb-7 sm:pl-[82px] before:absolute before:left-px sm:before:left-[54px] before:top-2 sm:before:top-6 before:-bottom-2 sm:before:-bottom-6 before:w-0.5 before:bg-line last:before:hidden'
+      >
+        <span className='block mb-2 font-mono text-[13px] font-semibold text-highlight sm:absolute sm:left-0 sm:top-[17px] after:absolute after:top-[3px] after:-left-[5px] sm:after:left-12 after:size-3.5 after:rounded-full after:border-2 after:bg-secondary'>
+          {firstRole.startYear}
+        </span>
+        <div className='portfolio-card'>
+          <div className='mb-4 flex flex-col gap-x-3 gap-y-1 sm:flex-row sm:items-baseline sm:flex-wrap'>
+            <h2 className='font-bold text-[21px] sm:text-[23px] tracking-tight leading-tight'>{company}</h2>
+            <span className='text-[13px] text-muted-foreground'>{firstRole.location}</span>
+          </div>
+          <div className='divide-y divide-line'>
+            {roles?.map((role) => (
+              <section key={role.id} className='py-5 first:pt-0 last:pb-0'>
+                <div className='flex flex-col gap-x-3 gap-y-1 sm:flex-row sm:items-center sm:flex-wrap sm:justify-between'>
+                  <h3 className='font-bold tracking-tight'>{role.title}</h3>
+                  <span className='text-[13px] text-muted-foreground tabular-nums'>{role.period}</span>
+                </div>
+                {role.description.map((line) => (
+                  <p
+                    key={line}
+                    className='mt-1.5 font-[system-ui] text-sm sm:text-[15px] leading-relaxed text-muted-foreground'
+                  >
+                    {line}
+                  </p>
                 ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
+                <SkillList skills={role.skills} />
+              </section>
+            ))}
+          </div>
+        </div>
+      </article>
+    );
+  });
 };
