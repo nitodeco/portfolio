@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ThemeProvider } from 'next-themes';
 import { Alata } from 'next/font/google';
-import { notFound } from 'next/navigation';
 
 import { locales } from '@/constants/locales';
-import { routing } from '@/i18n/routing';
+import { getRouteLocale } from '@/i18n/routeLocale';
 import { getProfileUrl, languageAlternates, siteOrigin } from '@/lib/site';
 
 import '../globals.css';
@@ -24,9 +23,11 @@ const OPEN_GRAPH_LOCALE_BY_LANGUAGE = {
   hr: 'hr_HR',
 };
 
-export const generateMetadata = async (): Promise<Metadata> => {
-  const locale = await getLocale();
-  const t = await getTranslations('seo');
+export const generateStaticParams = () => locales.map((locale) => ({ locale }));
+
+export const generateMetadata = async ({ params }: LayoutProps<'/[locale]'>): Promise<Metadata> => {
+  const locale = await getRouteLocale(params);
+  const t = await getTranslations({ locale, namespace: 'seo' });
   const title = t('title');
   const description = t('description');
   const url = getProfileUrl(locale);
@@ -56,17 +57,9 @@ export const generateMetadata = async (): Promise<Metadata> => {
   };
 };
 
-export default async function RootLayout({
-  children,
-  params,
-}: Readonly<{
-  children: React.ReactNode;
-  params: Promise<{ locale: string }>;
-}>) {
-  const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) {
-    notFound();
-  }
+export default async function RootLayout({ children, params }: LayoutProps<'/[locale]'>) {
+  const locale = await getRouteLocale(params);
+  setRequestLocale(locale);
 
   return (
     <html lang={locale} suppressHydrationWarning>
