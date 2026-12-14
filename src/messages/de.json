@@ -4,6 +4,7 @@
     "description": "Nico Möhn ist Softwareentwickler in Šibenik, Kroatien. Sein Portfolio zeigt seine Erfahrung mit Web-SDKs, Full-Stack-Anwendungen und KI-Tools."
   },
   "portfolio": {
+    "sections": "Portfoliobereiche",
     "hero": {
       "title": "Hi, ich bin <name>Nico</name>",
       "subheading": "Ich bin Generalist in der Softwareentwicklung.",
@@ -291,6 +292,7 @@
     "notFound": "Nicht gefunden ☹️"
   },
   "header": {
+    "skipToContent": "Zum Hauptinhalt springen",
     "darkMode": "Dunkelmodus",
     "linkedin": "https://www.linkedin.com/in/nicomoehn",
     "github": "https://github.com/nitodeco"

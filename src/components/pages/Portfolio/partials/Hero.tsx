@@ -35,7 +35,10 @@ export const Hero = () => {
           preload
           className='w-full h-auto rounded-xl border-2 border-[#21192c] bg-[#ffef00] shadow-sm sm:shadow-lg'
         />
-        <span className='pointer-events-none absolute -top-5 -right-2 rounded-lg border-2 border-[#21192c] bg-primary text-white px-3 py-1 text-sm opacity-0 group-hover:opacity-100'>
+        <span
+          aria-hidden
+          className='pointer-events-none absolute -top-5 -right-2 rounded-lg border-2 border-[#21192c] bg-primary text-white px-3 py-1 text-sm opacity-0 group-hover:opacity-100'
+        >
           {t('hoverText')}
         </span>
       </div>

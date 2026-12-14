@@ -4,6 +4,7 @@
     "description": "Nico Möhn is a software engineering generalist based in Šibenik, Croatia. Explore his work on web SDKs, full-stack applications and AI tools."
   },
   "portfolio": {
+    "sections": "Portfolio sections",
     "hero": {
       "title": "Hi, I'm <name>Nico</name>",
       "subheading": "I'm a software engineering generalist.",
@@ -291,6 +292,7 @@
     "notFound": "Not found ☹️"
   },
   "header": {
+    "skipToContent": "Skip to main content",
     "darkMode": "Dark mode",
     "linkedin": "https://www.linkedin.com/in/nicomoehn",
     "github": "https://github.com/nitodeco"

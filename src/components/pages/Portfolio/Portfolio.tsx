@@ -20,7 +20,12 @@ export const Portfolio: React.FC = () => {
 
   React.useEffect(() => {
     const setFromHash = () => {
-      const hash = typeof window !== 'undefined' ? window.location.hash.slice(1) : '';
+      const hash = window.location.hash.slice(1);
+
+      if (hash === 'main-content') {
+        return;
+      }
+
       if (hash === 'experience' || hash === 'skills') {
         setActiveTab(hash);
       } else {
@@ -40,10 +45,13 @@ export const Portfolio: React.FC = () => {
   };
 
   return (
-    <main>
+    <main id='main-content' tabIndex={-1}>
       <Hero />
       <Tabs value={activeTab} onValueChange={handleTabChange} className='gap-6 sm:gap-[30px]'>
-        <TabsList className='w-full justify-start gap-1 border-b-2 bg-transparent rounded-none h-auto p-0'>
+        <TabsList
+          aria-label={t('sections')}
+          className='w-full justify-start gap-1 border-b-2 bg-transparent rounded-none h-auto p-0'
+        >
           <TabsTrigger value='experience' className='portfolio-tab'>
             <FiBriefcase aria-hidden />
             {t('experience.title')}
