@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { ThemeProvider } from 'next-themes';
 import { Alata } from 'next/font/google';
 import { notFound } from 'next/navigation';
 
+import { locales } from '@/constants/locales';
 import { routing } from '@/i18n/routing';
+import { getProfileUrl, languageAlternates, siteOrigin } from '@/lib/site';
 
 import '../globals.css';
 
@@ -16,21 +18,41 @@ const alata = Alata({
   subsets: ['latin', 'latin-ext'],
 });
 
-export const generateMetadata = async (): Promise<Metadata> => {
-  const t = await getTranslations();
+const OPEN_GRAPH_LOCALE_BY_LANGUAGE = {
+  en: 'en_US',
+  de: 'de_DE',
+  hr: 'hr_HR',
+};
 
-  const description = `${t.markup('portfolio.hero.title', { name: (name) => name })} - ${t('portfolio.hero.subheading')}`;
+export const generateMetadata = async (): Promise<Metadata> => {
+  const locale = await getLocale();
+  const t = await getTranslations('seo');
+  const title = t('title');
+  const description = t('description');
+  const url = getProfileUrl(locale);
+  const images = [{ url: `${siteOrigin}/social/${locale}.png`, width: 1200, height: 630, alt: title }];
 
   return {
-    title: t('title'),
+    title,
     description,
-    authors: [{ name: 'Nico Möhn', url: 'https://nicomoehn.codes' }],
+    alternates: { canonical: url, languages: languageAlternates },
+    authors: [{ name: 'Nico Möhn', url }],
     creator: 'Nico Möhn',
     publisher: 'Nico Möhn',
     openGraph: {
-      title: t('title'),
+      type: 'profile',
+      firstName: 'Nico',
+      lastName: 'Möhn',
+      title,
       description,
+      url,
+      locale: OPEN_GRAPH_LOCALE_BY_LANGUAGE[locale],
+      alternateLocale: locales
+        .filter((language) => language !== locale)
+        .map((language) => OPEN_GRAPH_LOCALE_BY_LANGUAGE[language]),
+      images,
     },
+    twitter: { card: 'summary_large_image', title, description, images },
   };
 };
 
