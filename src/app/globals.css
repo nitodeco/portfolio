@@ -77,7 +77,11 @@
   }
 }
 
-:focus-visible {
+:focus {
+  outline: none;
+}
+
+html[data-keyboard] :focus-visible {
   outline: 3px solid var(--highlight);
   outline-offset: 3px;
 }
@@ -104,7 +108,7 @@
   }
 }
 .portfolio-tab {
-  @apply min-h-11 rounded-t-[10px] rounded-b-none border-2 border-b-0 text-foreground text-[15px] sm:flex-none sm:px-5 sm:text-[17px] hover:bg-muted;
+  @apply max-sm:px-1 max-sm:flex-auto max-[420px]:text-sm max-[420px]:[&_svg]:hidden min-h-11 rounded-t-[10px] rounded-b-none border-2 border-b-0 text-foreground text-[15px] sm:flex-none sm:px-5 sm:text-[17px] hover:bg-muted;
 }
 .portfolio-tab[data-state="active"] {
   @apply border-border bg-primary text-white shadow-none;
