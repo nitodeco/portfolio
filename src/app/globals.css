@@ -75,9 +75,20 @@
   button {
     cursor: pointer;
   }
-  :focus-visible {
-    outline: 3px solid var(--highlight);
-    outline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--highlight);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .portfolio-tab[aria-selected="true"] {
+    border-color: Highlight;
+    text-decoration: underline;
+  }
+  button[aria-expanded="true"] {
+    border: 2px solid Highlight;
   }
 }
 

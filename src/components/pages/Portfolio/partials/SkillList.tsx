@@ -23,6 +23,12 @@ export const SkillList = ({ skills }: { skills: Skill[] }) => {
               type='button'
               key={name}
               aria-expanded={isExpanded}
+              aria-describedby={isExpanded && !imagePath ? detailId : undefined}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') {
+                  setSelectedSkill(undefined);
+                }
+              }}
               aria-controls={detailId}
               onClick={() => setSelectedSkill(isExpanded ? undefined : name)}
               className={
@@ -49,7 +55,7 @@ export const SkillList = ({ skills }: { skills: Skill[] }) => {
       <div
         id={detailId}
         aria-live='polite'
-        className='mt-3 rounded-lg bg-muted px-3 py-2.5 text-sm font-[system-ui] empty:hidden'
+        className='mt-3 rounded-lg bg-muted px-3 py-2.5 text-sm font-[system-ui] empty:sr-only'
       >
         {maybeDescription}
       </div>

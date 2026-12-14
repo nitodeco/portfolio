@@ -4,6 +4,7 @@
     "description": "Nico Möhn je softverski inženjer iz Šibenika. Upoznajte njegov rad na web SDK-ovima, full-stack aplikacijama i alatima umjetne inteligencije."
   },
   "portfolio": {
+    "sections": "Dijelovi portfelja",
     "hero": {
       "title": "Bok, zovem se <name>Nico</name>",
       "subheading": "Generalist sam u softverskom inženjerstvu.",
@@ -291,6 +292,7 @@
     "notFound": "Nije pronađeno ☹️"
   },
   "header": {
+    "skipToContent": "Preskoči na glavni sadržaj",
     "darkMode": "Tamni način rada",
     "linkedin": "https://www.linkedin.com/in/nicomoehn",
     "github": "https://github.com/nitodeco"

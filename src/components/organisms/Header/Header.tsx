@@ -10,6 +10,12 @@ export const Header = () => {
 
   return (
     <header className='sticky top-0 z-20 border-b border-line bg-background py-1.5 sm:py-2'>
+      <a
+        href='#main-content'
+        className='sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-2 focus:z-10 focus:rounded-md focus:bg-secondary focus:text-secondary-foreground focus:px-3 focus:py-2'
+      >
+        {t('skipToContent')}
+      </a>
       <div className='portfolio-container flex items-center justify-between'>
         <div className='flex items-center gap-1.5 font-bold tracking-tight text-[15px] sm:gap-2.5 sm:text-[19px]'>
           <FiCode
