@@ -7,7 +7,7 @@
     "sections": "Portfolio sections",
     "hero": {
       "title": "Hi, I'm <name>Nico</name>",
-      "subheading": "I'm a software engineering generalist.",
+      "subheading": "I build software.",
       "location": "Šibenik, Croatia",
       "hoverText": "hi :)"
     },
@@ -224,51 +224,80 @@
         }
       ]
     },
+    "projects": {
+      "title": "Projects",
+      "demo": "Live demo",
+      "website": "Website",
+      "slime": "Thousands of agents follow each other’s trails. Change how they sense and move to see new patterns form in real time.",
+      "ralph": "A CLI that takes a product requirements document and works through it one task at a time with a coding agent.",
+      "glancebar": "CPU, GPU, memory, disk and network stats in the macOS menu bar. Pick the numbers you want to see and set your own warning thresholds.",
+      "usefuldev": "16 tools that run in your browser, from checking color contrast to comparing JSON and building cron expressions.",
+      "npm": "npm",
+      "modrinth": "Modrinth",
+      "marketplace": "Marketplace",
+      "stargaze": "A planetarium for macOS that shows the sky from where you stand, down to the shape of the local horizon and the glow of nearby cities.",
+      "sorty": "A Minecraft mod that sorts your inventory, chests and shulker boxes with a middle click. It works on multiplayer servers, too.",
+      "tscStaged": "Type-check the projects affected by your staged files before you commit. Each project uses its own tsconfig.json.",
+      "npmx": "I contributed quick fixes for vulnerable dependencies, warnings for mutable version tags and better version suggestions in VS Code."
+    },
     "skills": {
       "title": "Skills",
       "languages": {
-        "title": "Programming Languages",
-        "typescript": "TypeScript (Proficient)",
-        "python": "Python (Proficient)",
-        "csharp": "C# (Intermediate)",
-        "go": "Go (Familiar)",
-        "cpp": "C++ (Familiar)",
-        "sql": "SQL (Proficient)",
-        "c": "C (Familiar)",
-        "java": "Java (Familiar)"
+        "title": "Languages",
+        "typescript": "TypeScript",
+        "python": "Python",
+        "rust": "Rust",
+        "sql": "SQL",
+        "csharp": "C#",
+        "go": "Go",
+        "cpp": "C++",
+        "c": "C",
+        "java": "Java",
+        "webassembly": "WebAssembly",
+        "wgsl": "WGSL"
       },
-      "frontend": {
-        "title": "Frontend",
+      "frameworks": {
+        "title": "Frameworks",
         "react": "React",
         "next": "Next.js",
         "solid": "Solid.js",
         "astro": "Astro",
-        "tailwind": "TailwindCSS",
-        "sass": "Sass/SCSS",
-        "storybook": "Storybook",
-        "shadcn": "shadcn/ui",
-        "zustand": "Zustand (State Management)",
-        "vite": "Vite",
-        "tanstack": "TanStack Query/Table"
+        "tanstackStart": "TanStack Start",
+        "tailwind": "Tailwind CSS",
+        "aspnet": "ASP.NET",
+        "fastify": "Fastify",
+        "express": "Express.js",
+        "fastapi": "FastAPI",
+        "effect": "Effect.ts",
+        "vitest": "Vitest"
       },
-      "devOps": {
-        "title": "DevOps",
+      "infra": {
+        "title": "Infra",
         "docker": "Docker",
-        "aws": "AWS (ECS, Lambda, Amplify, S3, API Gateway, EC2, Route 53)",
-        "azure": "Azure (Container Apps, Storage, Functions, PostgreSQL)",
+        "kubernetes": "Kubernetes",
+        "terraform": "Terraform",
+        "argocd": "Argo CD",
+        "cloudflare": "Cloudflare",
+        "bazel": "Bazel",
         "git": "Git",
         "ghActions": "GitHub Actions",
-        "posthog": "PostHog"
+        "aws": "AWS",
+        "azure": "Azure",
+        "gcp": "GCP"
       },
-      "backend": {
-        "title": "Backend",
-        "effect": "Effect.ts",
-        "express": "Express.js",
-        "fastify": "fastify",
-        "fastapi": "FastAPI",
-        "vitest": "Vitest",
+      "tools": {
+        "title": "Tools & libraries",
+        "sass": "Sass / SCSS",
+        "storybook": "Storybook",
+        "zustand": "Zustand",
+        "vite": "Vite",
+        "tanstack": "TanStack Query / Table",
         "drizzle": "Drizzle ORM",
         "prisma": "Prisma ORM",
+        "posthog": "PostHog"
+      },
+      "storage": {
+        "title": "Databases & messaging",
         "postgres": "PostgreSQL",
         "mysql": "MySQL",
         "mongodb": "MongoDB",
@@ -278,11 +307,13 @@
       "ai": {
         "title": "AI/ML",
         "pytorch": "PyTorch",
+        "tensorflow": "TensorFlow / Keras",
         "sklearn": "scikit-learn",
         "langchain": "LangChain",
         "foundry": "Azure AI Foundry",
-        "openai": "OpenAI LLMs & Embedding Models",
-        "cohere": "Cohere Embedding & Reranking Models"
+        "cuda": "CUDA",
+        "vertexai": "Vertex AI",
+        "modal": "Modal"
       }
     }
   },
