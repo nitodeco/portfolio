@@ -9,7 +9,7 @@ export const Header = () => {
   const t = useTranslations('header');
 
   return (
-    <header className='sticky top-0 z-20 border-b border-line bg-background py-4 sm:py-5'>
+    <header className='sticky top-0 z-20 border-b border-line bg-background py-1.5 sm:py-2'>
       <div className='portfolio-container flex items-center justify-between'>
         <div className='flex items-center gap-1.5 font-bold tracking-tight text-[15px] sm:gap-2.5 sm:text-[19px]'>
           <FiCode
