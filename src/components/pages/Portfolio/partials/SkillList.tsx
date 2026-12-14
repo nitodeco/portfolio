@@ -33,8 +33,8 @@ export const SkillList = ({ skills }: { skills: Skill[] }) => {
               onClick={() => setSelectedSkill(isExpanded ? undefined : name)}
               className={
                 imagePath
-                  ? 'rounded-lg border border-[#eee] bg-white p-1.5 hover:border-highlight hover:shadow-xs aria-expanded:border-highlight aria-expanded:shadow-xs'
-                  : 'rounded-md bg-muted text-highlight text-[13px] px-2.5 py-1 hover:bg-secondary hover:text-secondary-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground'
+                  ? 'skill-trigger rounded-lg border border-[#eee] bg-white p-1.5 hover:border-highlight hover:shadow-xs aria-expanded:border-highlight aria-expanded:shadow-xs'
+                  : 'skill-trigger rounded-md bg-muted text-highlight text-[13px] px-2.5 py-1 hover:bg-secondary hover:text-secondary-foreground aria-expanded:bg-secondary aria-expanded:text-secondary-foreground'
               }
             >
               {imagePath ? (
@@ -57,7 +57,11 @@ export const SkillList = ({ skills }: { skills: Skill[] }) => {
         aria-live='polite'
         className='mt-3 rounded-lg bg-muted px-3 py-2.5 text-sm font-[system-ui] empty:sr-only'
       >
-        {maybeDescription}
+        {maybeDescription && (
+          <span key={maybeSelectedSkill} className='block reveal-detail'>
+            {maybeDescription}
+          </span>
+        )}
       </div>
     </>
   );

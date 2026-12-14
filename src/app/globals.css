@@ -109,6 +109,42 @@
 .portfolio-tab[data-state="active"] {
   @apply border-border bg-primary text-white shadow-none;
 }
+@keyframes reveal-detail {
+  from {
+    translate: 0 4px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-detail {
+    animation: reveal-detail 160ms ease-out;
+  }
+
+  .header-action,
+  .skill-trigger {
+    transition:
+      translate 140ms ease-out,
+      box-shadow 140ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .header-action:hover,
+    .skill-trigger:hover {
+      translate: 0 -2px;
+    }
+  }
+
+  .header-action:active,
+  .skill-trigger:active {
+    translate: 0 1px;
+    box-shadow: none;
+    transition-duration: 60ms;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
