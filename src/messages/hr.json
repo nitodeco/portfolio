@@ -285,11 +285,6 @@
   "localeSelect": {
     "ariaLabel": "Odaberite jezik",
     "placeholder": "Odaberite jezik...",
-    "locales": {
-      "en": "English",
-      "hr": "Hrvatski",
-      "de": "Deutsch"
-    },
     "notFound": "Nije pronađeno ☹️"
   },
   "header": {

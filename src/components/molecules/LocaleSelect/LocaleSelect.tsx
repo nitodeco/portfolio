@@ -7,6 +7,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { usePathname, useRouter } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 
+const LANGUAGE_NAME_BY_LOCALE = {
+  en: 'English',
+  hr: 'Croatian',
+  de: 'German',
+};
+
 export const LocaleSelect = () => {
   const router = useRouter();
   const pathname = usePathname();
@@ -31,9 +37,9 @@ export const LocaleSelect = () => {
         <SelectValue placeholder={t('placeholder')} />
       </SelectTrigger>
       <SelectContent>
-        {routing.locales.map((opt) => (
-          <SelectItem key={opt} value={opt} className='cursor-pointer'>
-            {t(`locales.${opt}`)}
+        {routing.locales.map((language) => (
+          <SelectItem key={language} value={language} className='cursor-pointer'>
+            <span lang='en'>{LANGUAGE_NAME_BY_LOCALE[language]}</span>
           </SelectItem>
         ))}
       </SelectContent>
