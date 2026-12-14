@@ -62,7 +62,7 @@
 
 @layer base {
   html {
-    @apply scroll-pt-20 sm:scroll-pt-24;
+    @apply scroll-pt-16;
   }
   * {
     @apply border-border outline-ring;
