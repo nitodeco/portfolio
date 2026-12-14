@@ -1,80 +1,92 @@
 import { useTranslations } from 'next-intl';
-import type React from 'react';
 
-import { Icon } from '@/components/molecules/Icon';
-import { BentoCard } from '@/components/organisms/BentoCard';
+import { SkillList } from './SkillList';
 
-export const Skills: React.FC = () => {
+const categories = [
+  {
+    title: 'languages.title',
+    skills: [
+      { name: 'languages.typescript', imagePath: '/typescript.webp' },
+      { name: 'languages.python', imagePath: '/python.webp' },
+      { name: 'languages.sql', imagePath: '/sql.webp' },
+      { name: 'languages.csharp', imagePath: '/cs.webp' },
+      { name: 'languages.go', imagePath: '/go.webp' },
+      { name: 'languages.cpp', imagePath: '/cpp.webp' },
+      { name: 'languages.c', imagePath: '/c.webp' },
+      { name: 'languages.java', imagePath: '/java.webp' },
+    ],
+  },
+  {
+    title: 'frontend.title',
+    skills: [
+      { name: 'frontend.react', imagePath: '/react.webp' },
+      { name: 'frontend.next', imagePath: '/next.webp' },
+      { name: 'frontend.solid', imagePath: '/solid.webp' },
+      { name: 'frontend.astro', imagePath: '/astro.webp' },
+      { name: 'frontend.tailwind', imagePath: '/tailwind.webp' },
+      { name: 'frontend.sass', imagePath: '/sass.webp' },
+      { name: 'frontend.storybook', imagePath: '/storybook.webp' },
+      { name: 'frontend.shadcn', imagePath: '/shadcn.webp' },
+      { name: 'frontend.zustand', imagePath: '/zustand.webp' },
+      { name: 'frontend.vite', imagePath: '/vite.webp' },
+      { name: 'frontend.tanstack', imagePath: '/tanstack.webp' },
+    ],
+  },
+  {
+    title: 'devOps.title',
+    skills: [
+      { name: 'devOps.docker', imagePath: '/docker.webp' },
+      { name: 'devOps.aws', imagePath: '/aws.webp' },
+      { name: 'devOps.azure', imagePath: '/azure.webp' },
+      { name: 'devOps.git', imagePath: '/git.webp' },
+      { name: 'devOps.ghActions', imagePath: '/actions.webp' },
+      { name: 'devOps.posthog', imagePath: '/posthog.webp' },
+    ],
+  },
+  {
+    title: 'ai.title',
+    skills: [
+      { name: 'ai.pytorch', imagePath: '/pytorch.webp' },
+      { name: 'ai.sklearn', imagePath: '/sklearn.webp' },
+      { name: 'ai.langchain', imagePath: '/langchain.webp' },
+      { name: 'ai.foundry', imagePath: '/aifoundry.webp' },
+      { name: 'ai.openai', imagePath: '/openai.webp' },
+      { name: 'ai.cohere', imagePath: '/cohere.webp' },
+    ],
+  },
+  {
+    title: 'backend.title',
+    skills: [
+      { name: 'backend.effect', imagePath: '/effect.webp' },
+      { name: 'backend.fastify', imagePath: '/fastify.webp' },
+      { name: 'backend.express', imagePath: '/express.webp' },
+      { name: 'backend.fastapi', imagePath: '/fastapi.webp' },
+      { name: 'backend.vitest', imagePath: '/vitest.webp' },
+      { name: 'backend.drizzle', imagePath: '/drizzle.webp' },
+      { name: 'backend.prisma', imagePath: '/prisma.webp' },
+      { name: 'backend.postgres', imagePath: '/postgresql.webp' },
+      { name: 'backend.mysql', imagePath: '/mysql.webp' },
+      { name: 'backend.mongodb', imagePath: '/mongodb.webp' },
+      { name: 'backend.redis', imagePath: '/redis.webp' },
+      { name: 'backend.rabbitmq', imagePath: '/rabbitmq.webp' },
+    ],
+  },
+] as const;
+
+export const Skills = () => {
   const t = useTranslations('portfolio.skills');
 
   return (
-    <div className='mx-auto w-full'>
-      <h2 className='text-center text-3xl font-semibold tracking-tight mb-8'>{t('title')}</h2>
-      <BentoCard title={t('languages.title')} className='mb-4'>
-        <div className='flex flex-row gap-4 flex-wrap'>
-          <Icon imagePath='/typescript.webp' alt={t('languages.typescript')} tooltip={t('languages.typescript')} />
-          <Icon imagePath='/python.webp' alt={t('languages.python')} tooltip={t('languages.python')} />
-          <Icon imagePath='/sql.webp' alt={t('languages.sql')} tooltip={t('languages.sql')} />
-          <Icon imagePath='/cs.webp' alt={t('languages.csharp')} tooltip={t('languages.csharp')} />
-          <Icon imagePath='/go.webp' alt={t('languages.go')} tooltip={t('languages.go')} />
-          <Icon imagePath='/cpp.webp' alt={t('languages.cpp')} tooltip={t('languages.cpp')} />
-          <Icon imagePath='/c.webp' alt={t('languages.c')} tooltip={t('languages.c')} />
-          <Icon imagePath='/java.webp' alt={t('languages.java')} tooltip={t('languages.java')} />
-        </div>
-      </BentoCard>
-      <div className='grid gap-4 sm:mt-4 lg:grid-cols-3 lg:grid-rows-2'>
-        <BentoCard title={t('frontend.title')} className='lg:col-span-2 lg:col-start-1 lg:row-start-1'>
-          <div className='flex flex-row gap-4 flex-wrap'>
-            <Icon imagePath='/react.webp' alt='React' tooltip={t('frontend.react')} />
-            <Icon imagePath='/next.webp' alt='Next.js' tooltip={t('frontend.next')} />
-            <Icon imagePath='/solid.webp' alt='Solid.js' tooltip={t('frontend.solid')} />
-            <Icon imagePath='/astro.webp' alt='Astro' tooltip={t('frontend.astro')} />
-            <Icon imagePath='/tailwind.webp' alt='TailwindCSS' tooltip={t('frontend.tailwind')} />
-            <Icon imagePath='/sass.webp' alt='Sass' tooltip={t('frontend.sass')} />
-            <Icon imagePath='/storybook.webp' alt='Storybook' tooltip={t('frontend.storybook')} />
-            <Icon imagePath='/shadcn.webp' alt='ShadCn/ui' tooltip={t('frontend.shadcn')} />
-            <Icon imagePath='/zustand.webp' alt='Zustand' tooltip={t('frontend.zustand')} />
-            <Icon imagePath='/vite.webp' alt='Vite' tooltip={t('frontend.vite')} />
-            <Icon imagePath='/tanstack.webp' alt='TanStack Query/Table' tooltip={t('frontend.tanstack')} />
-          </div>
-        </BentoCard>
-        <BentoCard title={t('devOps.title')} className='max-lg:row-start-1 lg:col-start-3 lg:row-start-1'>
-          <div className='flex flex-row gap-4 flex-wrap'>
-            <Icon imagePath='/docker.webp' alt='Docker' tooltip={t('devOps.docker')} />
-            <Icon imagePath='/aws.webp' alt='AWS' tooltip={t('devOps.aws')} />
-            <Icon imagePath='/azure.webp' alt='Azure' tooltip={t('devOps.azure')} />
-            <Icon imagePath='/git.webp' alt='Git' tooltip={t('devOps.git')} />
-            <Icon imagePath='/actions.webp' alt='GitHub Actions' tooltip={t('devOps.ghActions')} />
-            <Icon imagePath='/posthog.webp' alt='PostHog' tooltip={t('devOps.posthog')} />
-          </div>
-        </BentoCard>
-        <BentoCard title={t('ai.title')} className='max-lg:row-start-3 lg:col-start-1 lg:row-start-2'>
-          <div className='flex flex-row gap-4 flex-wrap'>
-            <Icon imagePath='/pytorch.webp' alt='PyTorch' tooltip={t('ai.pytorch')} />
-            <Icon imagePath='/sklearn.webp' alt='scikit-learn' tooltip={t('ai.sklearn')} />
-            <Icon imagePath='/langchain.webp' alt='LangChain' tooltip={t('ai.langchain')} />
-            <Icon imagePath='/aifoundry.webp' alt='Azure AI Foundry' tooltip={t('ai.foundry')} />
-            <Icon imagePath='/openai.webp' alt='OpenAI' tooltip={t('ai.openai')} />
-            <Icon imagePath='/cohere.webp' alt='Cohere' tooltip={t('ai.cohere')} />
-          </div>
-        </BentoCard>
-        <BentoCard title={t('backend.title')} className='lg:col-span-2 lg:col-start-2 lg:row-start-2'>
-          <div className='flex flex-row gap-4 flex-wrap'>
-            <Icon imagePath='/effect.webp' alt='Effect.ts' tooltip={t('backend.effect')} />
-            <Icon imagePath='/fastify.webp' alt='Fastify' tooltip={t('backend.fastify')} />
-            <Icon imagePath='/express.webp' alt='Express.js' tooltip={t('backend.express')} />
-            <Icon imagePath='/fastapi.webp' alt='FastAPI' tooltip={t('backend.fastapi')} />
-            <Icon imagePath='/vitest.webp' alt='Vitest' tooltip={t('backend.vitest')} />
-            <Icon imagePath='/drizzle.webp' alt='Drizzle ORM' tooltip={t('backend.drizzle')} />
-            <Icon imagePath='/prisma.webp' alt='Prisma ORM' tooltip={t('backend.prisma')} />
-            <Icon imagePath='/postgresql.webp' alt='PostgreSQL' tooltip={t('backend.postgres')} />
-            <Icon imagePath='/mysql.webp' alt='MySQL' tooltip={t('backend.mysql')} />
-            <Icon imagePath='/mongodb.webp' alt='MongoDB' tooltip={t('backend.mongodb')} />
-            <Icon imagePath='/redis.webp' alt='Redis' tooltip={t('backend.redis')} />
-            <Icon imagePath='/rabbitmq.webp' alt='RabbitMQ' tooltip={t('backend.rabbitmq')} />
-          </div>
-        </BentoCard>
-      </div>
+    <div className='grid gap-5 sm:grid-cols-5'>
+      {categories.map(({ title, skills }) => (
+        <section
+          key={title}
+          className='portfolio-card sm:col-span-2 sm:first:col-span-5 sm:nth-2:col-span-3 sm:last:col-span-3'
+        >
+          <h2 className='font-bold text-[21px] sm:text-[23px] tracking-tight leading-tight'>{t(title)}</h2>
+          <SkillList skills={skills.map(({ name, imagePath }) => ({ name, imagePath, description: t(name) }))} />
+        </section>
+      ))}
     </div>
   );
 };

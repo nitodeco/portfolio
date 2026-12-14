@@ -2,9 +2,9 @@
   "title": "Nico Möhn | Portfolio",
   "portfolio": {
     "hero": {
-      "title": "Hi, I'm Nico 👋",
-      "subheading": "I develop full-stack apps.",
-      "location": "Zagreb",
+      "title": "Hi, I'm <name>Nico</name>",
+      "subheading": "I'm a software engineering generalist.",
+      "location": "Šibenik, Croatia",
       "hoverText": "hi :)"
     },
     "experience": {
@@ -13,7 +13,8 @@
         {
           "id": "sdk-eng",
           "title": "Software Engineer",
-          "company": "Microblink - Zagreb, Croatia",
+          "company": "Microblink",
+          "location": "Zagreb, Croatia",
           "period": "Nov 2025 — Present",
           "description": ["Leading development of the Web SDK for Microblink's new Biometrics products."],
           "skills": [
@@ -35,7 +36,8 @@
         {
           "id": "freelancer",
           "title": "Freelancer",
-          "company": "dreifach.ai - Cologne, Germany (Remote)",
+          "company": "dreifach.ai",
+          "location": "Cologne, Germany (Remote)",
           "period": "Nov 2025 — Present",
           "description": ["Developing customer projects and advising strategy."],
           "skills": [
@@ -65,7 +67,8 @@
         {
           "id": "prod-lead",
           "title": "Product Lead",
-          "company": "dreifach.ai - Cologne, Germany (Remote)",
+          "company": "dreifach.ai",
+          "location": "Cologne, Germany (Remote)",
           "period": "Jul 2025 — Nov 2025",
           "description": [
             "Leading the development of dreifach.claims, an AI powered claims platform for insurance brokers.",
@@ -103,7 +106,8 @@
         {
           "id": "fs-ai-eng",
           "title": "Full Stack AI Engineer",
-          "company": "dreifach.ai - Cologne, Germany (Remote)",
+          "company": "dreifach.ai",
+          "location": "Cologne, Germany (Remote)",
           "period": "Nov 2024 — Jul 2025",
           "description": [
             "Shipped 6 AI projects and 9 PoCs for the insurance industry.",
@@ -149,7 +153,8 @@
         {
           "id": "it-assistant",
           "title": "IT-Assistant Application & Infrastructure Management",
-          "company": "Messe Frankfurt - Frankfurt am Main, Germany",
+          "company": "Messe Frankfurt",
+          "location": "Frankfurt am Main, Germany",
           "period": "Jun 2024 — Aug 2024",
           "description": [
             "Application manager for ESB and Customer IAM.",
@@ -182,7 +187,8 @@
         {
           "id": "it-specialist",
           "title": "IT-Specialist Systemintegration",
-          "company": "Messe Frankfurt - Frankfurt am Main, Germany",
+          "company": "Messe Frankfurt",
+          "location": "Frankfurt am Main, Germany",
           "period": "Aug 2021 — Jun 2024",
           "description": [
             "Developed an LLM-powered web app to generate exhibitor descriptions to improve trade fair directories.",
@@ -280,13 +286,14 @@
     "ariaLabel": "Select language",
     "placeholder": "Select language...",
     "locales": {
-      "en": "🇬🇧 English",
-      "hr": "🇭🇷 Hrvatski",
-      "de": "🇩🇪 Deutsch"
+      "en": "English",
+      "hr": "Hrvatski",
+      "de": "Deutsch"
     },
     "notFound": "Not found ☹️"
   },
-  "footer": {
+  "header": {
+    "darkMode": "Dark mode",
     "linkedin": "https://www.linkedin.com/in/nicomoehn",
     "github": "https://github.com/nitodeco"
   }

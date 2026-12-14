@@ -2,9 +2,9 @@
   "title": "Nico Möhn | Portfolio",
   "portfolio": {
     "hero": {
-      "title": "Bok, zovem se Nico 👋",
-      "subheading": "Razvijam full-stack aplikacije.",
-      "location": "Zagreb",
+      "title": "Bok, zovem se <name>Nico</name>",
+      "subheading": "Generalist sam u softverskom inženjerstvu.",
+      "location": "Šibenik, Hrvatska",
       "hoverText": "bok :)"
     },
     "experience": {
@@ -13,7 +13,8 @@
         {
           "id": "sdk-eng",
           "title": "Softverski inženjer",
-          "company": "Microblink - Zagreb, Hrvatska",
+          "company": "Microblink",
+          "location": "Zagreb, Hrvatska",
           "period": "Studeni 2025 — Sada",
           "description": ["Vođenje razvoja Web SDK-a za Microblinkove nove biometrijske proizvode."],
           "skills": [
@@ -35,7 +36,8 @@
         {
           "id": "freelancer",
           "title": "Freelancer",
-          "company": "dreifach.ai - Köln, Njemačka (Remote)",
+          "company": "dreifach.ai",
+          "location": "Köln, Njemačka (Remote)",
           "period": "Studeni 2025 — Sada",
           "description": ["Razvoj projekata za klijente i savjetovanje strategije."],
           "skills": [
@@ -65,7 +67,8 @@
         {
           "id": "prod-lead",
           "title": "Product Lead",
-          "company": "dreifach.ai - Köln, Njemačka (Remote)",
+          "company": "dreifach.ai",
+          "location": "Köln, Njemačka (Remote)",
           "period": "Srpanj 2025 — Studeni 2025",
           "description": [
             "Vođenje razvoja dreifach.claims, platforme za obradu šteta za osiguravajuće brokere.",
@@ -103,7 +106,8 @@
         {
           "id": "fs-ai-eng",
           "title": "Full Stack AI Engineer",
-          "company": "dreifach.ai - Köln, Njemačka (Remote)",
+          "company": "dreifach.ai",
+          "location": "Köln, Njemačka (Remote)",
           "period": "Studeni 2024 — Srpanj 2025",
           "description": [
             "Isporučeno 6 AI projekata i 9 PoC-eva za osigurateljnu industriju",
@@ -149,7 +153,8 @@
         {
           "id": "it-assistant",
           "title": "IT Asistent - Upravljanje aplikacijama i infrastrukturom",
-          "company": "Messe Frankfurt - Frankfurt na Majni, Njemačka",
+          "company": "Messe Frankfurt",
+          "location": "Frankfurt na Majni, Njemačka",
           "period": "Lipanj 2024 — Kolovoz 2024",
           "description": [
             "Upravljanje ESB i Customer IAM sustavima",
@@ -182,7 +187,8 @@
         {
           "id": "it-specialist",
           "title": "IT Specijalist - Sistemska integracija",
-          "company": "Messe Frankfurt - Frankfurt na Majni, Njemačka",
+          "company": "Messe Frankfurt",
+          "location": "Frankfurt na Majni, Njemačka",
           "period": "Kolovoz 2021 — Lipanj 2024",
           "description": [
             "Razvoj web aplikacije s LLM-ovima za generiranje opisa izlagača kako bi se poboljšali sajamski imenici",
@@ -280,13 +286,14 @@
     "ariaLabel": "Odaberite jezik",
     "placeholder": "Odaberite jezik...",
     "locales": {
-      "en": "🇬🇧 English",
-      "hr": "🇭🇷 Hrvatski",
-      "de": "🇩🇪 Deutsch"
+      "en": "English",
+      "hr": "Hrvatski",
+      "de": "Deutsch"
     },
     "notFound": "Nije pronađeno ☹️"
   },
-  "footer": {
+  "header": {
+    "darkMode": "Tamni način rada",
     "linkedin": "https://www.linkedin.com/in/nicomoehn",
     "github": "https://github.com/nitodeco"
   }
