@@ -228,6 +228,7 @@
       "title": "Projects",
       "demo": "Live demo",
       "website": "Website",
+      "imanino": "Landlords and tenants can track rent and bills together, share receipts and see what’s still due.",
       "slime": "Thousands of agents follow each other’s trails. Change how they sense and move to see new patterns form in real time.",
       "ralph": "A CLI that takes a product requirements document and works through it one task at a time with a coding agent.",
       "glancebar": "CPU, GPU, memory, disk and network stats in the macOS menu bar. Pick the numbers you want to see and set your own warning thresholds.",
