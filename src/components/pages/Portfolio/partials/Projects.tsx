@@ -4,6 +4,7 @@ import { FiArrowUpRight, FiGithub } from 'react-icons/fi';
 
 import glancebarIcon from '@/assets/projects/glancebar-icon.png';
 import glancebar from '@/assets/projects/glancebar.webp';
+import imanino from '@/assets/projects/imanino.webp';
 import npmx from '@/assets/projects/npmx.png';
 import ralph from '@/assets/projects/ralph.png';
 import slime from '@/assets/projects/slime.png';
@@ -32,6 +33,14 @@ const projects = [
     linkLabel: 'demo',
     screenshot: slime,
     technologies: ['WebGPU', 'Solid.js', 'TypeScript'],
+  },
+  {
+    key: 'imanino',
+    name: 'imanino',
+    url: 'https://imanino.com/',
+    linkLabel: 'website',
+    screenshot: imanino,
+    technologies: ['TanStack Start', 'TypeScript', 'Cloudflare'],
   },
   {
     key: 'ralph',
@@ -148,7 +157,7 @@ export const Projects = () => {
   return (
     <div className='grid gap-6 md:grid-cols-2'>
       {projects.map((project, index) => {
-        const { key, name, repository, url, linkLabel, technologies } = project;
+        const { key, name, url, linkLabel, technologies } = project;
 
         return (
           <article key={key} className='portfolio-card flex flex-col gap-4'>
@@ -177,14 +186,16 @@ export const Projects = () => {
                 <span className='sr-only'> ({name})</span>
                 <FiArrowUpRight aria-hidden />
               </a>
-              <a
-                className='inline-flex min-h-10 items-center gap-1.5 hover:text-highlight hover:underline underline-offset-4'
-                target='_blank'
-                rel='noopener noreferrer'
-                href={`https://github.com/${repository}`}
-              >
-                <FiGithub aria-hidden /> GitHub<span className='sr-only'> ({name})</span>
-              </a>
+              {'repository' in project && (
+                <a
+                  className='inline-flex min-h-10 items-center gap-1.5 hover:text-highlight hover:underline underline-offset-4'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  href={`https://github.com/${project.repository}`}
+                >
+                  <FiGithub aria-hidden /> GitHub<span className='sr-only'> ({name})</span>
+                </a>
+              )}
             </div>
           </article>
         );
