@@ -2,6 +2,8 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { FiMapPin } from 'react-icons/fi';
 
+import nico from '@/assets/nico.webp';
+
 export const Hero = () => {
   const t = useTranslations('portfolio.hero');
 
@@ -27,12 +29,12 @@ export const Hero = () => {
       </div>
       <div className='group relative w-[28vw] shrink-0 rotate-5 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:hover:rotate-0 sm:w-[min(26vw,235px)]'>
         <Image
-          src='/nico.webp'
-          width={698}
-          height={802}
-          sizes='(max-width: 900px) 28vw, 235px'
+          src={nico}
+          placeholder='blur'
+          sizes='(max-width: 639px) 28vw, (max-width: 904px) 26vw, 235px'
           alt='Nico Möhn'
           preload
+          fetchPriority='high'
           className='w-full h-auto rounded-xl border-2 border-[#21192c] bg-[#ffef00] shadow-sm sm:shadow-lg'
         />
         <span

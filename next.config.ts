@@ -5,6 +5,10 @@ const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 512],
+  },
   async rewrites() {
     return [
       {

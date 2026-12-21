@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
+import nico from '@/assets/nico.webp';
 import { Header } from '@/components/organisms/Header';
 import { Portfolio } from '@/components/pages/Portfolio';
 import { getRouteLocale } from '@/i18n/routeLocale';
@@ -21,7 +22,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
       name: 'Nico Möhn',
       url: getProfileUrl(locale),
       description: t('seo.description'),
-      image: `${siteOrigin}/nico.webp`,
+      image: `${siteOrigin}${nico.src}`,
       homeLocation: { '@type': 'Place', name: t('portfolio.hero.location') },
       sameAs: [t('header.github'), t('header.linkedin')],
     },
